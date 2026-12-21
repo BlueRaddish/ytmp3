@@ -299,7 +299,7 @@ input[type="range"] { width: 100%; height: 20px; margin: 0; accent-color: var(--
 .player-open .play-button { width: 52px; height: 52px; }
 .player-open .player-extra { display: flex; flex: none; justify-content: space-between; padding: 0 20px; }
 .player-open .player-queue { display: flex; flex: 1; flex-direction: column; min-height: 0; }
-.player-open .player[data-panel="queue"] .player-center, .player-open .player[data-panel="queue"] .player-extra,
+.player-open .player[data-panel="queue"] .player-extra,
 .player-open .player[data-panel="song"] .player-queue { display: none; }
 .player-open .player[data-panel="queue"] .player-track::after { content: ""; flex: none; width: 9px; height: 9px; margin-left: auto; border-top: 2px solid var(--muted); border-right: 2px solid var(--muted); transform: rotate(-45deg); }
 .player-open .player[data-panel="song"] .player-track { flex: 1; flex-direction: column; justify-content: center; gap: 20px; min-height: 0; text-align: center; }
@@ -326,6 +326,22 @@ input[type="range"] { width: 100%; height: 20px; margin: 0; accent-color: var(--
 }
 .queue-controls [data-mode="one"] .repeat-icon { margin-right: 3px; }
 .player .play-button .action-icon { width: 25px; height: 25px; }
+.player-open:not(.player-peek) .player[data-panel="queue"] {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto minmax(0, 1fr); column-gap: 0; justify-content: center;
+  padding-inline: max(0px, 50% - 420px);
+}
+.player-open .player-header, .player-open .player-queue { grid-column: 1 / -1; }
+.player-open .player-queue { align-self: stretch; }
+.player-open .player[data-panel="queue"] .player-center { padding-left: 0; }
+.player-open .player[data-panel="queue"] .transport { gap: 4px; }
+.player-open .player[data-panel="queue"] .transport .mode-button,
+.player-open .player[data-panel="queue"] .timeline,
+.player-open .player[data-panel="queue"] [data-icon="previous"] { display: none; }
+.player-open .player[data-panel="queue"] .play-button { width: 44px; height: 44px; }
+.player-open .player[data-panel="queue"] .player-track { padding-right: 14px; }
+.player-open .player[data-panel="queue"] .player-track::after { width: 7px; height: 7px; }
+.player-open .player[data-panel="queue"] .player-copy { flex: 1; }
 .queue-heading { display: flex; align-items: center; justify-content: space-between; flex: none; gap: 10px; margin: 2px 0 10px; padding: 0 20px; }
 #queue-count { color: var(--muted); font-size: 12px; }
 .queue-controls { display: flex; align-items: center; gap: 6px; }
@@ -388,7 +404,7 @@ input[type="range"] { width: 100%; height: 20px; margin: 0; accent-color: var(--
   .topbar .icon-button { min-width: 44px; height: 44px; }
   .player-center { display: contents; }
   .transport { justify-content: flex-end; }
-  .transport #shuffle, .transport #repeat, .transport #previous, .transport #next { display: none; }
+  .transport .mode-button, .transport [data-icon="previous"] { display: none; }
   .timeline, .player-extra { display: none; }
   .workspace { padding-bottom: calc(78px + 64px + env(safe-area-inset-bottom, 0px) + 24px); }
   .toast { right: 16px; bottom: calc(78px + 64px + env(safe-area-inset-bottom, 0px) + 10px); }
@@ -404,8 +420,8 @@ input[type="range"] { width: 100%; height: 20px; margin: 0; accent-color: var(--
   body:not(.player-open) .player-copy .mini-modes { display: block; color: var(--accent); font-weight: 600; }
   .player-open .player[data-panel="song"] .transport { gap: 0; }
   .player-open .player[data-panel="song"] .transport .mode-button { width: min(19vw, 76px); font-size: clamp(11px, 3.1vw, 12px); }
-  .player-open .transport #shuffle, .player-open .transport #repeat,
-  .player-open .transport #previous, .player-open .transport #next { display: inline-grid; }
+  .player-open .player[data-panel="queue"] .player-center { padding-right: 12px; }
+  .player-open .player[data-panel="song"] .transport .icon-button { display: inline-grid; }
   .player-open .play-button { width: 50px; height: 50px; font-size: 20px; }
   .player-open .timeline { display: flex; margin-top: 5px; }
   .player-open .player-extra { display: flex; justify-content: space-between; }
@@ -418,8 +434,7 @@ input[type="range"] { width: 100%; height: 20px; margin: 0; accent-color: var(--
   .player-peek .player-copy span { font-size: calc(11px + 1px * var(--peek-progress)); }
   .player-peek .player[data-panel="queue"] .player-center { display: contents; }
   .player-peek .transport { position: absolute; top: calc(var(--peek-header) + 17px); right: 20px; opacity: calc(1 - var(--peek-progress)); pointer-events: none; }
-  .player-peek .transport #shuffle, .player-peek .transport #repeat,
-  .player-peek .transport #previous, .player-peek .transport #next { display: none; }
+  .player-peek .transport .icon-button { display: none; }
   .player-peek .timeline { display: none; }
   .player-peek .player[data-panel="queue"] .player-track::after { opacity: 0; }
   .player-peek .player-queue { margin-top: calc(10px * var(--peek-progress)); opacity: min(1, calc(var(--peek-progress) * 6)); pointer-events: none; }

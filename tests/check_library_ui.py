@@ -237,14 +237,17 @@ with tempfile.TemporaryDirectory() as temp:
             assert preview["peek"] and preview["clone"] is None
             assert abs(preview["top"] - (preview["startTop"] - 130)) < 2, preview
             page.screenshot(path=str(Path(tempfile.gettempdir()) / "ytmp3-mini-drag.png"))
-            page.evaluate("""() => {
+            # Check the release frame synchronously. Two browser round trips
+            # can outlast the entire settling animation under load.
+            release = page.evaluate("""() => {
               const target = document.querySelector('#expand-player');
               const touch = new Touch({identifier: 9, target, clientX: 180, clientY: 570});
               target.dispatchEvent(new TouchEvent('touchend', {bubbles: true, cancelable: true,
                 touches: [], changedTouches: [touch]}));
+              return {open: document.body.classList.contains('player-open'),
+                      peek: document.body.classList.contains('player-peek')};
             }""")
-            assert page.locator("body.player-open").count() == 1
-            assert page.locator("body.player-peek").count() == 1
+            assert release == {"open": True, "peek": True}, release
             page.wait_for_timeout(120)
             page.screenshot(path=str(Path(tempfile.gettempdir()) / "ytmp3-player-mid.png"), animations="allow")
             page.wait_for_timeout(350)

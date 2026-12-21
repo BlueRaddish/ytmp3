@@ -1246,7 +1246,7 @@ function renderPlaylists() {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "playlist-card" + (state.selectedPlaylist === list.id ? " selected" : "");
-    button.textContent = `${list.name} · ${list.tracks.length} tracks`;
+    button.textContent = `${list.name} · ${trackCount(list.tracks.length)}`;
     button.addEventListener("click", () => { state.selectedPlaylist = list.id; renderPlaylists(); });
     listBox.append(button);
   }
@@ -1264,7 +1264,7 @@ function renderPlaylists() {
     <div class="track-list" id="playlist-tracks"></div>`;
   iconize(detail);
   $("#selected-name").textContent = selected.name;
-  $("#selected-count").textContent = `${selected.tracks.length} tracks`;
+  $("#selected-count").textContent = trackCount(selected.tracks.length);
   $("#rename-value").value = selected.name;
   $("#rename-playlist").addEventListener("submit", (event) => {
     event.preventDefault();
@@ -1322,12 +1322,15 @@ $("#create-playlist").addEventListener("submit", (event) => {
   if (state.view === "playlists") renderPlaylists();
 });
 
+function trackCount(count) {
+  return `${count} ${count === 1 ? "track" : "tracks"}`;
+}
 let queueObserver = null;
 function renderQueue() {
   const list = $("#queue-list");
   queueObserver?.disconnect();
   queueObserver = null;
-  $("#queue-count").textContent = `${state.queue.length} ${state.queue.length === 1 ? "track" : "tracks"}`;
+  $("#queue-count").textContent = trackCount(state.queue.length);
   $("#queue-play-toggle").disabled = !state.queue.length;
   $("#queue-previous").disabled = state.queue.length < 2;
   $("#queue-next").disabled = state.queue.length < 2;

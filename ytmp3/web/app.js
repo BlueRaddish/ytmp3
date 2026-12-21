@@ -2310,14 +2310,16 @@ function pollNativePlayback() {
     if (json === nativePlaybackJson) return;
     const playback = JSON.parse(json);
     nativePlaybackJson = json;
-    if (!playback.id && !state.nativePlayback.id) return;
+    if (!playback.id && !state.nativePlayback.id && !("repeat" in playback || "shuffle" in playback)) return;
     const changed = playback.id !== state.nativePlayback.id ||
       (playback.id && playback.index !== state.current);
+    const previousRepeat = state.repeat, previousShuffle = state.shuffle;
     state.nativePlayback = playback;
     if (playback.id) state.current = playback.index;
     if (typeof playback.shuffle === "boolean") state.shuffle = playback.shuffle;
     if ([0, 1, 2].includes(playback.repeat)) state.repeat = ["off", "one", "all"][playback.repeat];
-    updatePlaybackModes();
+    if (state.repeat !== previousRepeat || state.shuffle !== previousShuffle || changed)
+      updatePlaybackModes();
     updatePlayer();
     if (changed && state.view === "audio") renderTracks();
     if (changed && state.view === "browse") renderBrowseTracks();

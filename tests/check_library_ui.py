@@ -612,6 +612,17 @@ with tempfile.TemporaryDirectory() as temp:
               window.__playbackJson=JSON.stringify({id:'fresh.mp3',index:0,playing:false,position:0,duration:10000,shuffle:false,repeat:0});
             }""")
             native_page.wait_for_function("() => state.nativePlayback.id === 'fresh.mp3'")
+            native_page.evaluate("state.queue=['fresh.mp3'];renderQueue()")
+            for code, label in [(2, "Loop queue"), (1, "Loop one"), (0, "Repeat off")]:
+                native_page.evaluate("""repeat => {
+                  window.__playbackJson=JSON.stringify({...state.nativePlayback, repeat});
+                }""", code)
+                native_page.wait_for_function("value => state.nativePlayback.repeat === value", arg=code)
+                for selector in ["#repeat", "#queue-loop"]:
+                    assert native_page.locator(selector + " .mode-label").text_content() == label
+                assert native_page.locator(".mini-modes").is_visible() == bool(code)
+                if code:
+                    assert native_page.locator(".mini-modes").inner_text() == label
             native_page.evaluate("() => {window.__updates=0;window.__updateStacks=[];const originalPlayer=updatePlayer;updatePlayer=(...args)=>{window.__updates++;window.__updateStacks.push(new Error().stack);return originalPlayer(...args)}}")
             native_page.wait_for_timeout(1100)
             assert native_page.evaluate("window.__updates") == 0, native_page.evaluate("window.__updateStacks")

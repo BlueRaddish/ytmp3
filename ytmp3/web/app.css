@@ -233,8 +233,8 @@ p { line-height: 1.5; }
 .inline-form .url-input { flex: 1; width: auto; min-width: 180px; }
 .section-actions { justify-content: flex-end; }
 .playlist-list { display: flex; gap: 8px; overflow-x: auto; margin: 0 0 4px; padding-bottom: 4px; }
-.playlist-card { flex: none; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--ink); background: var(--surface); text-align: left; }
-.playlist-card.selected { border-color: var(--accent); color: var(--accent); }
+.playlist-card { flex: none; min-height: 44px; font-size: 14px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--ink); background: var(--surface); text-align: left; }
+.playlist-card.selected { border-color: var(--accent); color: var(--accent-ink); background: var(--accent); }
 #playlist-detail .section-head { align-items: center; margin: 18px 0 10px; }
 #playlist-detail .section-head > div:first-child { flex: 1; min-width: 0; }
 #playlist-detail .section-head h2, #playlist-detail .section-head p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

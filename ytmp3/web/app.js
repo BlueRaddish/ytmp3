@@ -1241,17 +1241,24 @@ function renderPlaylists() {
     if (file) importPlaylistFile(file.name, await file.text());
   });
   const listBox = $("#playlist-list");
+  const selected = state.playlists.find((list) => list.id === state.selectedPlaylist) || state.playlists[0];
   if (!state.playlists.length) listBox.innerHTML = '<div class="empty"><strong>No playlists yet</strong><p>Create one with New.</p></div>';
   for (const list of state.playlists) {
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "playlist-card" + (state.selectedPlaylist === list.id ? " selected" : "");
+    button.className = "playlist-card" + (selected === list ? " selected" : "");
+    button.setAttribute("aria-pressed", String(selected === list));
     button.textContent = `${list.name} · ${trackCount(list.tracks.length)}`;
-    button.addEventListener("click", () => { state.selectedPlaylist = list.id; renderPlaylists(); });
+    button.addEventListener("click", () => {
+      state.selectedPlaylist = list.id;
+      renderPlaylists();
+      $(".playlist-card.selected").focus({ preventScroll: true });
+    });
     listBox.append(button);
   }
-  const selected = state.playlists.find((list) => list.id === state.selectedPlaylist) || state.playlists[0];
   if (!selected) return;
+  const active = listBox.querySelector(".selected");
+  listBox.scrollLeft = active.offsetLeft - listBox.offsetLeft - (listBox.clientWidth - active.offsetWidth) / 2;
   state.selectedPlaylist = selected.id;
   const detail = $("#playlist-detail");
   detail.innerHTML = `<div class="section-head"><div><h2 id="selected-name"></h2><p id="selected-count"></p></div>

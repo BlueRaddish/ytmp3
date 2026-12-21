@@ -11,6 +11,9 @@ const iconPaths = {
   next: '<path d="M19 5v14M5 5l11 7-11 7z" fill="currentColor"/>',
   pause: '<path d="M9 5v14M15 5v14" stroke-width="4"/>',
   volume: '<path d="M3 9v6h4l5 4V5L7 9zM16 9q3 3 0 6M19 6q6 6 0 12"/>',
+  compact: '<path d="M4 5h16M4 10h16M4 15h16M4 20h16"/>',
+  list: '<path d="M10 6h10M10 12h10M10 18h10M4 6h1M4 12h1M4 18h1"/>',
+  tiles: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>',
   play: '<path d="m8 5 11 7-11 7z" fill="currentColor" stroke="none"/>',
   mix: '<path d="M3 7h3c4 0 8 10 12 10h3M3 17h3c4 0 8-10 12-10h3M18 4l3 3-3 3M18 14l3 3-3 3"/>',
   loop: '<path d="M4 10V7a3 3 0 0 1 3-3h11l-3-3M18 4l-3 3M20 14v3a3 3 0 0 1-3 3H6l3 3M6 20l3-3"/>',
@@ -660,9 +663,9 @@ function renderAudio() {
       <button class="row-button symbol-button" id="favorites-filter" data-icon="star" type="button" aria-label="Favorites only" title="Favorites" aria-pressed="false">☆</button>
       <div id="layout-mode" class="layout-switch" role="group" aria-label="Library layout">
         <span class="layout-thumb" aria-hidden="true"></span>
-        <button type="button" data-layout="compact" aria-label="Compact view" title="Compact view">☷</button>
-        <button type="button" data-layout="list" aria-label="List view" title="List view">≡</button>
-        <button type="button" data-layout="tiles" aria-label="Tile view" title="Tile view">▦</button>
+        <button type="button" data-layout="compact" aria-label="Compact view" title="Compact view" data-icon="compact"></button>
+        <button type="button" data-layout="list" aria-label="List view" title="List view" data-icon="list"></button>
+        <button type="button" data-layout="tiles" aria-label="Tile view" title="Tile view" data-icon="tiles"></button>
       </div>
       <button class="row-button symbol-button" id="select-mode" data-icon="select" type="button" aria-label="Select tracks" title="Select tracks" aria-pressed="false">Select</button>
     </div>

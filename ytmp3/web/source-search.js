@@ -54,13 +54,14 @@ const Ytmp3Sources = (() => {
     if (!input || !button) return;
     const link = isURL(input.value.trim());
     find("#add-heading").textContent = `Search ${source().name} or add a link`;
-    input.placeholder = `Search ${source().name} or paste a link`;
+    input.placeholder = "Name or link";
     const label = link ? "Save MP3 from link" : `Search ${source().name}`;
     button.title = label;
     button.setAttribute("aria-label", label);
     button.innerHTML = link
       ? '<svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 18v2h16v-2"/></svg>'
       : '<svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>';
+    button.append(link ? "Save MP3" : "Search");
     find("#source-select").title = `Search source: ${source().name}`;
   }
   function populatePicker() {

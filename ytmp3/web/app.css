@@ -143,7 +143,7 @@ p { line-height: 1.5; }
 .browse-library .track-list[data-layout="compact"] .track-meta span { display: block; }
 .browse-library .track-list[data-layout="compact"] .browse-track:hover { background: var(--surface-2); }
 .url-input, .search-input { min-width: 0; width: 100%; height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--radius-sm); outline: 0; color: var(--ink); background: var(--surface-2); font-size: 16px; }
-.url-input::placeholder, .search-input::placeholder { color: var(--muted); opacity: .8; }
+.url-input::placeholder, .search-input::placeholder { color: var(--muted); opacity: 1; }
 .url-input:focus, .search-input:focus { border-color: var(--accent); }
 .primary-button, .secondary-button, .row-button, .button-link { display: inline-flex; justify-content: center; align-items: center; gap: 7px; min-height: 44px; padding: 0 17px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .primary-button { color: var(--accent-ink); background: var(--accent); border: 1px solid var(--accent); }
@@ -460,7 +460,7 @@ input[type="range"] { width: 100%; height: 20px; margin: 0; accent-color: var(--
   .browse-library .track-list { margin-inline: -16px; }
   .browse-library .track-list[data-layout="compact"] .browse-track { padding-inline: 16px; }
   .url-form { display: flex; }
-  .url-form .primary-button { width: 48px; min-width: 48px; min-height: 48px; }
+  .url-form .primary-button { padding-inline: 10px; min-height: 48px; gap: 5px; }
   .section-head { display: block; margin-top: 22px; }
   .section-head.compact-head { display: flex; align-items: center; }
   .section-head.compact-head .section-actions { flex-wrap: nowrap; }
@@ -480,6 +480,10 @@ input[type="range"] { width: 100%; height: 20px; margin: 0; accent-color: var(--
   .setting-row select { max-width: 52%; }
   .player { padding-inline: 16px; }
   .queue-heading .row-button { padding-inline: 8px; font-size: 12px; }
+}
+@media (max-width: 374px) {
+  .url-form .primary-button .action-icon { display: none; }
+  .url-form .url-input { padding-inline: 9px; }
 }
 @media (max-height: 479px) and (max-width: 839px) {
   .sidebar { height: calc(54px + env(safe-area-inset-bottom, 0px)); }

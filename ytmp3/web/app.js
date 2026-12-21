@@ -472,8 +472,8 @@ function renderBrowse() {
     <section class="download-panel" aria-labelledby="add-heading">
       <form id="url-form"><label id="add-heading" for="url-input">Search or add a link</label>
         <div class="url-form"><div class="source-picker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="11" r="8"/><path d="M2 11h16M10 3c-5 5-5 11 0 16M10 3c5 5 5 11 0 16m9-3 3 3-3 3"/></svg><select id="source-select" aria-label="Search source"></select></div><input id="url-input" class="url-input" type="text" required
-          autocomplete="off" placeholder="Search YouTube or paste a link"
-          aria-label="Search by name or paste a track or playlist URL"><button class="primary-button symbol-button" type="submit" aria-label="Search YouTube" title="Search YouTube">⌕</button></div>
+          autocomplete="off" placeholder="Name or link"
+          aria-label="Search by name or paste a track or playlist URL"><button class="primary-button" type="submit" aria-label="Search YouTube" title="Search YouTube">Search</button></div>
       </form><div id="job-container"></div>
       <div id="link-preview" class="link-preview" role="status" hidden></div>
       <section id="source-results" class="source-results" aria-label="Search results" hidden></section>

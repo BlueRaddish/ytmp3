@@ -500,12 +500,11 @@ with tempfile.TemporaryDirectory() as temp:
             stress.locator("#queue-list").evaluate("e => e.scrollTop = e.scrollHeight")
             stress.locator("#queue-list .track-row").nth(239).wait_for()
             assert stress.locator("#queue-list .track-row").count() == 240
-            stress.evaluate("""() => {
-              state.playerOpen = false;
-              document.body.classList.remove('player-open');
-              state.view = 'browse';
-              render(false);
-            }""")
+            assert stress.locator(".shell").evaluate("e => e.inert")
+            stress.locator("#close-player").click()
+            stress.locator("body.player-open").wait_for(state="detached")
+            assert not stress.locator(".shell").evaluate("e => e.inert")
+            stress.locator('.nav-item[data-view="browse"]').click()
             assert stress.locator("#browse-tracks .track-row").count() == 100
             first_browse_row = stress.locator("#browse-tracks .track-row").first.element_handle()
             stress.locator("#browse-tracks .show-more").click()

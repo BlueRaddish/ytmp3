@@ -307,11 +307,12 @@ input[type="range"] { width: 100%; height: 20px; margin: 0; accent-color: var(--
 .player-open .player[data-panel="song"] .player-copy { width: 100%; }
 .player-open .player[data-panel="song"] .player-copy strong { font-size: 24px; }
 .player-open .player[data-panel="song"] .player-copy span { font-size: 14px; }
+.player-views { display: inline-flex; padding: 3px; border-radius: 12px; background: var(--bg); }
+.player-views button { min-height: 44px; padding: 0 16px; background: transparent; border: 0; color: var(--muted); font-size: 14px; font-weight: 600; border-radius: 9px; }
+.player-views button[aria-pressed="true"] { color: var(--accent); background: var(--surface-3); }
 .player .play-button .action-icon { width: 25px; height: 25px; }
 .queue-heading { display: flex; align-items: center; justify-content: space-between; flex: none; gap: 10px; margin: 2px 0 10px; padding: 0 20px; }
-.queue-heading > div:first-child { display: flex; align-items: baseline; gap: 8px; }
-.queue-heading h2 { font-size: 18px; }
-.queue-heading span { color: var(--muted); font-size: 12px; }
+#queue-count { color: var(--muted); font-size: 12px; }
 .queue-controls { display: flex; align-items: center; gap: 6px; }
 .queue-controls .row-button { min-height: 38px; }
 .queue-controls button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }

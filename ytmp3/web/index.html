@@ -40,8 +40,14 @@
   </div>
 
   <div class="player" id="player" data-panel="queue">
-    <div class="player-header"><button id="back-to-queue" class="icon-button" type="button" aria-label="Back to queue" title="Back to queue" hidden>‹</button><span>Now playing</span><button id="close-player" class="icon-button" type="button" aria-label="Close player">×</button></div>
-    <button class="player-track" id="expand-player" type="button" aria-label="Open player" aria-expanded="false">
+    <div class="player-header">
+      <div class="player-views" role="group" aria-label="Player view">
+        <button id="show-song" type="button" aria-pressed="false">Now playing</button>
+        <button id="back-to-queue" type="button" aria-pressed="true">Queue</button>
+      </div>
+      <button id="close-player" class="icon-button" type="button" aria-label="Close player" title="Close player" data-icon="close"></button>
+    </div>
+    <button class="player-track" id="expand-player" type="button" aria-label="Open queue" aria-expanded="false">
       <div class="player-art" aria-hidden="true">♪</div>
       <div class="player-copy"><strong id="player-title">Nothing playing</strong><span id="player-subtitle">Choose a file from your library</span></div>
     </button>
@@ -64,7 +70,7 @@
       <label class="volume-control"><span aria-hidden="true" data-icon="volume"></span><span class="sr-only">Volume</span><input id="volume" type="range" min="0" max="100" value="100" aria-label="Volume"></label>
     </div>
     <section class="player-queue" id="player-queue" aria-label="Play queue">
-      <div class="queue-heading"><div><h2>Queue</h2><span id="queue-count">0 tracks</span></div>
+      <div class="queue-heading"><span id="queue-count">0 tracks</span>
         <div class="queue-controls">
           <button id="queue-mix" class="row-button symbol-button" type="button" data-icon="mix" aria-label="Mix queue" title="Mix queue" aria-pressed="false">Mix</button>
           <button id="queue-loop" class="row-button symbol-button" type="button" data-icon="loop" aria-label="Loop queue" title="Loop queue" aria-pressed="false">Loop queue</button>

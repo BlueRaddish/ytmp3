@@ -330,13 +330,14 @@ addEventListener("popstate", () => {
     suppressPlayerExit = true;
     abortPanelDrag();
   }
-  if (state.playerOpen && !suppressPlayerExit) animatePlayerExit();
+  const closingPlayer = state.playerOpen;
+  if (closingPlayer && !suppressPlayerExit) animatePlayerExit();
   suppressPlayerExit = false;
   state.playerOpen = false;
   document.body.classList.remove("player-open");
   $("#player").dataset.panel = "queue";
-  $("#expand-player").setAttribute("aria-expanded", "false");
-  $("#expand-player").setAttribute("aria-label", "Open player");
+  syncPlayerView();
+  if (closingPlayer) $("#expand-player").focus({ preventScroll: true });
   setView(routeView(location.hash), false);
 });
 document.querySelectorAll(".nav-item").forEach((button) =>
@@ -1843,6 +1844,7 @@ function settlePeek(open, velocity = 0) {
   const to = open ? peek.travel : 0;
   if (open) {
     state.playerOpen = true;
+    syncPlayerView();
     history.pushState({ view: state.view, player: true }, "", "#player");
   }
   const duration = reducedMotion.matches ? 0 : finishDuration(Math.abs(to - from), velocity);
@@ -1871,6 +1873,7 @@ function openPlayer(startY = innerHeight) {
   state.playerOpen = true;
   document.body.classList.add("player-open");
   setPlayerPanel("queue", false);
+  syncPlayerView();
   $("#queue-list").scrollTop = 0;
   history.pushState({ view: state.view, player: true }, "", "#player");
   if (!reducedMotion.matches)
@@ -1918,9 +1921,7 @@ function setPlayerPanel(panel, animate = true, fromTop = false) {
   const ghost = motion ? playerGhost() : null;
   const queueScroll = $("#queue-list").scrollTop;
   player.dataset.panel = panel;
-  $("#expand-player").setAttribute("aria-expanded", String(panel === "song"));
-  $("#expand-player").setAttribute("aria-label", panel === "song" ? "Back to queue" : "Open song view");
-  $("#back-to-queue").hidden = panel !== "song";
+  syncPlayerView();
   if (ghost) {
     ghost.style.zIndex = panel === "song" ? "9" : "11";
     document.body.append(ghost);
@@ -2019,6 +2020,18 @@ $("#expand-player").addEventListener("click", () => {
   if (sheetPeek || panelDrag) return;
   if (!state.playerOpen) openPlayer();
   else setPlayerPanel($("#player").dataset.panel === "queue" ? "song" : "queue", true, true);
+});
+function syncPlayerView() {
+  $(".shell").inert = state.playerOpen;
+  $("#expand-player").setAttribute("aria-expanded", String(state.playerOpen));
+  const song = $("#player").dataset.panel === "song";
+  $("#show-song").setAttribute("aria-pressed", String(song));
+  $("#back-to-queue").setAttribute("aria-pressed", String(!song));
+  $("#expand-player").setAttribute("aria-label", !state.playerOpen ? "Open queue" :
+    song ? "Back to queue" : "Open song view");
+}
+$("#show-song").addEventListener("click", () => {
+  if (!panelDrag && !sheetPeek) setPlayerPanel("song", true, true);
 });
 $("#back-to-queue").addEventListener("click", () => {
   if (!panelDrag) setPlayerPanel("queue", true, true);

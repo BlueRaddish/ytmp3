@@ -310,14 +310,28 @@ input[type="range"] { width: 100%; height: 20px; margin: 0; accent-color: var(--
 .player-views { display: inline-flex; padding: 3px; border-radius: 12px; background: var(--bg); }
 .player-views button { min-height: 44px; padding: 0 16px; background: transparent; border: 0; color: var(--muted); font-size: 14px; font-weight: 600; border-radius: 9px; }
 .player-views button[aria-pressed="true"] { color: var(--accent); background: var(--surface-3); }
+.player .mode-button { white-space: nowrap; font-weight: 600; }
+.transport .mode-button { width: 76px; height: 52px; padding: 4px 2px; font-size: 12px; line-height: 1.15; }
+.transport .icon-button:not(.mode-button) { min-width: 44px; height: 44px; color: var(--ink); }
+.mode-button .action-icon { width: 22px; height: 22px; }
+.player .mode-button[aria-pressed="true"] { color: var(--accent); background: var(--surface-3); }
+.player .mode-button[data-mode="one"] { background: var(--accent); color: var(--accent-ink); }
+.repeat-icon { display: grid; place-items: center; position: relative; }
+[data-mode="one"] .repeat-icon::after {
+  content: "1"; position: absolute; top: -2px; right: -5px;
+  width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 0 1px var(--accent);
+  background: var(--accent-ink); color: var(--accent); font: 800 11px/14px system-ui,sans-serif;
+  text-align: center;
+}
+.queue-controls [data-mode="one"] .repeat-icon { margin-right: 3px; }
 .player .play-button .action-icon { width: 25px; height: 25px; }
 .queue-heading { display: flex; align-items: center; justify-content: space-between; flex: none; gap: 10px; margin: 2px 0 10px; padding: 0 20px; }
 #queue-count { color: var(--muted); font-size: 12px; }
 .queue-controls { display: flex; align-items: center; gap: 6px; }
-.queue-controls .row-button { min-height: 38px; }
+.queue-controls .row-button { min-height: 44px; padding-inline: 10px; }
 .queue-controls button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 .queue-options { position: relative; }
-.queue-options summary { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--radius-sm); cursor: pointer; list-style: none; font-size: 24px; }
+.queue-options summary { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-sm); cursor: pointer; list-style: none; font-size: 24px; }
 .queue-options summary::-webkit-details-marker { display: none; }
 .queue-options[open] summary { background: var(--surface-2); }
 .queue-options > div { position: absolute; z-index: 8; top: 100%; right: 0; display: grid; min-width: 170px; padding: 5px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); box-shadow: 0 16px 40px #0004; }
@@ -386,6 +400,8 @@ input[type="range"] { width: 100%; height: 20px; margin: 0; accent-color: var(--
   .player-open .player-copy strong { font-size: 16px; }
   .player-open .player-copy span { margin-top: 3px; font-size: 12px; }
   .player-open .transport { justify-content: space-between; gap: 8px; }
+  .player-open .player[data-panel="song"] .transport { gap: 0; }
+  .player-open .player[data-panel="song"] .transport .mode-button { width: min(19vw, 76px); font-size: clamp(11px, 3.1vw, 12px); }
   .player-open .transport #shuffle, .player-open .transport #repeat,
   .player-open .transport #previous, .player-open .transport #next { display: inline-grid; }
   .player-open .play-button { width: 50px; height: 50px; font-size: 20px; }
@@ -405,7 +421,8 @@ input[type="range"] { width: 100%; height: 20px; margin: 0; accent-color: var(--
   .player-peek .timeline { display: none; }
   .player-peek .player[data-panel="queue"] .player-track::after { opacity: 0; }
   .player-peek .player-queue { margin-top: calc(10px * var(--peek-progress)); opacity: min(1, calc(var(--peek-progress) * 6)); pointer-events: none; }
-  .queue-heading { flex-wrap: wrap; }
+  .queue-heading { flex-wrap: wrap; padding-inline: 16px 8px; gap: 4px; }
+  .queue-controls { margin-left: auto; gap: 5px; }
   .queue-list .track-row, .queue-list .playlist-track { padding-inline: 16px; }
   .queue-list .track-row.reorderable { grid-template-columns: 30px 38px minmax(0, 1fr) 40px; }
   .queue-list .track-art { width: 38px; height: 38px; }

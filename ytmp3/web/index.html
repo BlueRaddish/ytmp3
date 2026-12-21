@@ -57,7 +57,7 @@
         <button id="previous" class="icon-button" type="button" aria-label="Previous track" title="Previous track" data-icon="previous"></button>
         <button id="play" class="play-button" type="button" aria-label="Play" title="Play" data-icon="play"></button>
         <button id="next" class="icon-button" type="button" aria-label="Next track" title="Next track" data-icon="next"></button>
-        <button id="repeat" class="icon-button" type="button" aria-label="Repeat off">↻</button>
+        <button id="repeat" class="icon-button mode-button" type="button"><span class="repeat-icon" data-icon="loop"></span><span class="mode-label">Repeat off</span></button>
       </div>
       <div class="timeline">
         <span id="elapsed">0:00</span>
@@ -73,7 +73,7 @@
       <div class="queue-heading"><span id="queue-count">0 tracks</span>
         <div class="queue-controls">
           <button id="queue-mix" class="row-button symbol-button" type="button" data-icon="mix" aria-label="Mix queue" title="Mix queue" aria-pressed="false">Mix</button>
-          <button id="queue-loop" class="row-button symbol-button" type="button" data-icon="loop" aria-label="Loop queue" title="Loop queue" aria-pressed="false">Loop queue</button>
+          <button id="queue-loop" class="row-button mode-button" type="button"><span class="repeat-icon" data-icon="loop"></span><span class="mode-label">Repeat off</span></button>
           <details class="queue-options" id="queue-options"><summary aria-label="Queue options" title="Queue options">⋮</summary>
             <div><button id="queue-play-toggle" type="button">Play</button>
               <button id="queue-previous" type="button">Previous track</button>

@@ -1328,8 +1328,7 @@ function renderQueue() {
   $("#save-queue").disabled = !state.queue.length;
   $("#queue-mix").disabled = !state.queue.length;
   $("#queue-loop").disabled = !state.queue.length;
-  $("#queue-mix").setAttribute("aria-pressed", String(state.shuffle));
-  $("#queue-loop").setAttribute("aria-pressed", String(state.repeat === "all"));
+  updatePlaybackModes();
   list.replaceChildren();
   if (!state.queue.length) {
     list.innerHTML = '<div class="empty"><strong>Queue is empty</strong><p>Play a track from Audio.</p></div>';
@@ -1409,7 +1408,7 @@ $("#save-queue-form").addEventListener("submit", (event) => {
     toast("Queue saved as playlist");
   }
 });
-$("#queue-loop").addEventListener("click", () => setRepeat(state.repeat === "all" ? "off" : "all"));
+
 
 let playbackReportBusy = false;
 window.ytmp3PlaybackReportResult = (result) => {
@@ -2228,13 +2227,24 @@ $("#player").addEventListener("touchcancel", () => {
 $("#play").addEventListener("click", togglePlay);
 $("#previous").addEventListener("click", () => move(-1));
 $("#next").addEventListener("click", () => move(1));
+const repeatModes = {
+  off: { label: "Repeat off", next: "all", action: "Repeat the queue", native: 0 },
+  all: { label: "Loop queue", next: "one", action: "Repeat this song", native: 2 },
+  one: { label: "Loop one", next: "off", action: "Turn repeat off", native: 1 }
+};
 function updatePlaybackModes() {
+  const mode = repeatModes[state.repeat];
+  for (const button of [$("#repeat"), $("#queue-loop")]) {
+    if (button.dataset.mode === state.repeat) continue;
+    button.dataset.mode = state.repeat;
+    button.setAttribute("aria-pressed", String(state.repeat !== "off"));
+    button.querySelector(".mode-label").textContent = mode.label;
+    button.title = `${mode.label} · ${mode.action}`;
+    button.setAttribute("aria-label", button.title);
+  }
   $("#shuffle").setAttribute("aria-pressed", String(state.shuffle));
   $("#shuffle").setAttribute("aria-label", state.shuffle ? "Shuffle on" : "Shuffle off");
-  $("#repeat").dataset.active = String(state.repeat !== "off");
-  $("#repeat").setAttribute("aria-label", `Repeat ${state.repeat}`);
   $("#queue-mix").setAttribute("aria-pressed", String(state.shuffle));
-  $("#queue-loop").setAttribute("aria-pressed", String(state.repeat === "all"));
 }
 function setShuffle(enabled) {
   state.shuffle = enabled;
@@ -2243,14 +2253,13 @@ function setShuffle(enabled) {
 }
 function setRepeat(mode) {
   state.repeat = mode;
-  if (native) native.command("repeat", { off: 0, one: 1, all: 2 }[mode]);
+  if (native) native.command("repeat", repeatModes[mode].native);
   updatePlaybackModes();
-  toast(`Repeat ${state.repeat}`);
 }
 for (const button of [$("#shuffle"), $("#queue-mix")])
   button.addEventListener("click", () => setShuffle(!state.shuffle));
-$("#repeat").addEventListener("click", () =>
-  setRepeat({ off: "all", all: "one", one: "off" }[state.repeat]));
+for (const button of [$("#repeat"), $("#queue-loop")])
+  button.addEventListener("click", () => setRepeat(repeatModes[state.repeat].next));
 $("#speed").addEventListener("click", () => {
   const speeds = [1, 1.25, 1.5, 2, 0.75];
   state.settings.speed = speeds[(speeds.indexOf(state.settings.speed) + 1) % speeds.length];

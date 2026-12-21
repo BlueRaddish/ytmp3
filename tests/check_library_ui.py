@@ -571,7 +571,9 @@ with tempfile.TemporaryDirectory() as temp:
             shared.locator("#browse-folder").select_option("")
             shared.locator("#browse-search").fill("other")
             assert shared.locator("#browse-tracks .track-row").count() == 1
-            shared.locator("#browse-search").fill("")
+            shared.locator("#reset-browse").click()
+            assert shared.locator("#browse-search").input_value() == ""
+            assert shared.locator("#browse-tracks .track-row").count() == 2
             shared.locator("#browse-tracks .track-meta").first.click()
             assert shared.locator("#player-title").inner_text() != "Nothing playing"
             shared.locator("#browse-tracks .tile-menu summary").first.click()

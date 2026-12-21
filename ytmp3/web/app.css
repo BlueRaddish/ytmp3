@@ -370,6 +370,8 @@ input[type="range"] { width: 100%; height: 20px; margin: 0; accent-color: var(--
 .queue-list .empty { border: 0; }
 .result-tools { display: flex; gap: 8px; align-items: center; justify-content: space-between; min-height: 36px; }
 .reset-filters { color: var(--accent); border: none; background: transparent; font-size: 13px; font-weight: 600; padding: 0 4px; min-height: 44px; }
+.browse-heading { align-items: center; flex-wrap: wrap; }
+.browse-heading .result-tools { min-height: 0; }
 .labeled-action { padding-inline: 12px; }
 .labeled-action .action-icon { width: 18px; height: 18px; }
 #favorites-filter[aria-pressed="true"] .action-icon { fill: currentColor; }

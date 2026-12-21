@@ -483,10 +483,10 @@ function renderBrowse() {
       <section id="source-results" class="source-results" aria-label="Search results" hidden></section>
     </section>
     <section class="browse-library" aria-labelledby="browse-heading">
-      <div class="browse-heading"><h2 id="browse-heading">All media</h2><span id="browse-count"></span></div>
+      <div class="browse-heading"><h2 id="browse-heading">${native ? "On this device" : "Local files"}</h2><div class="result-tools"><span id="browse-count"></span><button type="button" class="reset-filters" id="reset-browse" hidden>Clear filters</button></div></div>
       <div class="browse-controls"><label for="browse-folder">Folders</label>
         <select id="browse-folder"></select>
-        <input id="browse-search" class="search-input" type="search" placeholder="Find a file" aria-label="Find a file"></div>
+        <input id="browse-search" class="search-input" type="search" placeholder="Find a local file" aria-label="Find a file"></div>
       <div id="browse-tracks" class="track-list" data-layout="compact"></div>
     </section>
   </div>`;
@@ -518,6 +518,13 @@ function renderBrowse() {
   folderSelect.addEventListener("change", (event) => {
     state.browseFolder = event.target.value; state.browseLimit = 100; renderBrowseTracks();
   });
+  $("#reset-browse").addEventListener("click", () => {
+    state.browseFolder = folderSelect.value = "";
+    state.browseQuery = $("#browse-search").value = "";
+    state.browseLimit = 100;
+    renderBrowseTracks();
+    $("#browse-search").focus();
+  });
   $("#browse-search").value = state.browseQuery;
   $("#browse-search").addEventListener("input", (event) => {
     state.browseQuery = event.target.value; state.browseLimit = 100; renderBrowseTracks();
@@ -530,9 +537,13 @@ function renderBrowseTracks() {
   if (!list) return;
   list.replaceChildren();
   const tracks = browseTracks();
+  const filtered = !!(state.browseQuery || state.browseFolder);
+  $("#reset-browse").hidden = !filtered;
   $("#browse-count").textContent = `${tracks.length} ${tracks.length === 1 ? "file" : "files"}`;
   if (!tracks.length) {
-    list.innerHTML = '<div class="empty"><strong>No media here</strong><p>Add a music folder in More or save a link above.</p></div>';
+    list.innerHTML = filtered
+      ? '<div class="empty"><strong>No matching files</strong><p>Try another name or clear the filters.</p></div>'
+      : '<div class="empty"><strong>No local files yet</strong><p>Search above or paste a link to save your first track.</p></div>';
     return;
   }
   const appendRows = (start, end) => {

@@ -3,6 +3,10 @@ const main = $("#main");
 const audio = $("#audio");
 const native = window.Ytmp3Android || null;
 const iconPaths = {
+  previous: '<path d="M5 5v14M19 5 8 12l11 7z" fill="currentColor"/>',
+  next: '<path d="M19 5v14M5 5l11 7-11 7z" fill="currentColor"/>',
+  pause: '<path d="M9 5v14M15 5v14" stroke-width="4"/>',
+  volume: '<path d="M3 9v6h4l5 4V5L7 9zM16 9q3 3 0 6M19 6q6 6 0 12"/>',
   play: '<path d="m8 5 11 7-11 7z" fill="currentColor" stroke="none"/>',
   mix: '<path d="M3 7h3c4 0 8 10 12 10h3M3 17h3c4 0 8-10 12-10h3M18 4l3 3-3 3M18 14l3 3-3 3"/>',
   loop: '<path d="M4 10V7a3 3 0 0 1 3-3h11l-3-3M18 4l-3 3M20 14v3a3 3 0 0 1-3 3H6l3 3M6 20l3-3"/>',
@@ -1780,7 +1784,11 @@ function updatePlayer() {
   const duration = native ? Math.ceil((state.nativePlayback.duration || 0) / 1000) : audio.duration;
   const position = Math.min(duration || Infinity,
     native ? (state.nativePlayback.position || 0) / 1000 : audio.currentTime);
-  setText("#play", playing ? "Ⅱ" : "▶");
+  const playIcon = playing ? "pause" : "play";
+  if ($("#play").dataset.icon !== playIcon) {
+    $("#play").dataset.icon = playIcon;
+    $("#play").innerHTML = icon(playIcon);
+  }
   const playLabel = playing ? "Pause" : retry ? "Retry playback" : "Play";
   if ($("#play").getAttribute("aria-label") !== playLabel) {
     $("#play").setAttribute("aria-label", playLabel);

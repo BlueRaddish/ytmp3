@@ -307,6 +307,7 @@ input[type="range"] { width: 100%; height: 20px; margin: 0; accent-color: var(--
 .player-open .player[data-panel="song"] .player-copy { width: 100%; }
 .player-open .player[data-panel="song"] .player-copy strong { font-size: 24px; }
 .player-open .player[data-panel="song"] .player-copy span { font-size: 14px; }
+.player .play-button .action-icon { width: 25px; height: 25px; }
 .queue-heading { display: flex; align-items: center; justify-content: space-between; flex: none; gap: 10px; margin: 2px 0 10px; padding: 0 20px; }
 .queue-heading > div:first-child { display: flex; align-items: baseline; gap: 8px; }
 .queue-heading h2 { font-size: 18px; }

@@ -48,9 +48,9 @@
     <div class="player-center">
       <div class="transport">
         <button id="shuffle" class="icon-button" type="button" data-icon="mix" aria-label="Shuffle off" title="Shuffle" aria-pressed="false">⇄</button>
-        <button id="previous" class="icon-button" type="button" aria-label="Previous track">⏮</button>
-        <button id="play" class="play-button" type="button" aria-label="Play">▶</button>
-        <button id="next" class="icon-button" type="button" aria-label="Next track">⏭</button>
+        <button id="previous" class="icon-button" type="button" aria-label="Previous track" title="Previous track" data-icon="previous"></button>
+        <button id="play" class="play-button" type="button" aria-label="Play" title="Play" data-icon="play"></button>
+        <button id="next" class="icon-button" type="button" aria-label="Next track" title="Next track" data-icon="next"></button>
         <button id="repeat" class="icon-button" type="button" aria-label="Repeat off">↻</button>
       </div>
       <div class="timeline">
@@ -61,7 +61,7 @@
     </div>
     <div class="player-extra">
       <button id="speed" type="button" class="text-button" aria-label="Playback speed">1×</button>
-      <label class="volume-control"><span aria-hidden="true">◖</span><span class="sr-only">Volume</span><input id="volume" type="range" min="0" max="100" value="100" aria-label="Volume"></label>
+      <label class="volume-control"><span aria-hidden="true" data-icon="volume"></span><span class="sr-only">Volume</span><input id="volume" type="range" min="0" max="100" value="100" aria-label="Volume"></label>
     </div>
     <section class="player-queue" id="player-queue" aria-label="Play queue">
       <div class="queue-heading"><div><h2>Queue</h2><span id="queue-count">0 tracks</span></div>

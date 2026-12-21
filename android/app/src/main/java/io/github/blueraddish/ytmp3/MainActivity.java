@@ -246,6 +246,16 @@ public final class MainActivity extends Activity {
             (player.getPlaybackState() == Player.STATE_IDLE || player.getPlayerError() != null);
     }
 
+    private void skipTrack(boolean next) {
+        boolean idle = needsPrepare(controller);
+        if (next) controller.seekToNextMediaItem();
+        else if (controller.getCurrentPosition() > 3000) controller.seekTo(0);
+        else controller.seekToPreviousMediaItem();
+        // Seeking alone leaves an idle selection unloaded. Preserve playWhenReady
+        // so that a skip after an explicit pause never starts playback.
+        if (idle) controller.prepare();
+    }
+
     private List<MediaItem> mediaItems(String json) throws Exception {
         JSONArray entries = new JSONArray(json);
         List<MediaItem> items = new ArrayList<>();
@@ -427,11 +437,8 @@ public final class MainActivity extends Activity {
                         controller.play();
                         break;
                     case "pause": controller.pause(); break;
-                    case "next": controller.seekToNextMediaItem(); break;
-                    case "previous":
-                        if (controller.getCurrentPosition() > 3000) controller.seekTo(0);
-                        else controller.seekToPreviousMediaItem();
-                        break;
+                    case "next": skipTrack(true); break;
+                    case "previous": skipTrack(false); break;
                     case "seek": controller.seekTo(Math.max(0, (long) value)); break;
                     case "speed": controller.setPlaybackParameters(new PlaybackParameters((float) value)); break;
                     case "volume": controller.setVolume((float) value); break;

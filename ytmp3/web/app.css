@@ -374,6 +374,10 @@ input[type="range"] { width: 100%; height: 20px; margin: 0; accent-color: var(--
 .browse-heading .result-tools { min-height: 0; }
 .labeled-action { padding-inline: 12px; }
 .labeled-action .action-icon { width: 18px; height: 18px; }
+.settings-card .section-actions { justify-content: flex-start; }
+.settings-card:first-child { margin-top: 0; }
+.about-details summary::after { content: "+"; float: right; color: var(--muted); font-size: 20px; }
+.about-details[open] summary::after { content: "−"; }
 #favorites-filter[aria-pressed="true"] .action-icon { fill: currentColor; }
 .track-row.current .track-meta strong { color: var(--accent); }
 .player-open .player[data-panel="queue"] .queue-list .track-row.current { background: var(--surface-3); }
@@ -508,6 +512,8 @@ input[type="range"] { width: 100%; height: 20px; margin: 0; accent-color: var(--
   .library-controls { gap: 4px; }
   .library-controls .row-button { width: 40px; }
   .labeled-action { padding-inline: 8px; }
+  .settings-card .section-actions { gap: 5px; }
+  .settings-card .labeled-action { font-size: 12px; gap: 4px; }
 }
 @media (max-height: 560px) {
   .player-open .player[data-panel="song"] { overflow-y: auto; }

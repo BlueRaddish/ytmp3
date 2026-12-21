@@ -1464,21 +1464,21 @@ window.ytmp3PlaybackReportResult = (result) => {
 
 function renderMore() {
   main.innerHTML = `<div class="content">
-    <section class="settings-card"><h2>Interface</h2>
+    <section class="settings-card"><h2>Appearance &amp; playback</h2>
       <label class="setting-row">Appearance <select id="theme-setting"><option value="system">Follow device</option>
         <option value="dark">Dark</option><option value="light">Light</option></select></label>
       <label class="setting-row">Playback speed <select id="speed-setting">
         <option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option>
         <option value="1.5">1.5×</option><option value="2">2×</option></select></label>
     </section><section class="settings-card"><h2>Media library</h2>
-      <div class="section-actions"><button id="add-folder" class="row-button symbol-button" data-icon="add" type="button" aria-label="Add music folder" title="Add folder" ${native ? "" : "hidden"}>Add folder</button>
-        <button id="rescan" class="row-button symbol-button" data-icon="refresh" type="button" aria-label="Rescan library" title="Rescan library">Rescan library</button></div>
+      <div class="section-actions"><button id="add-folder" class="row-button labeled-action" data-icon="add" type="button" aria-label="Add music folder" title="Add folder" ${native ? "" : "hidden"}>Add folder</button>
+        <button id="rescan" class="row-button labeled-action" data-icon="refresh" type="button" aria-label="Rescan library" title="Rescan library">Rescan library</button></div>
       <div id="folder-list"></div>
       ${state.hiddenTracks.size ? '<h3>Hidden tracks</h3><div id="hidden-tracks"></div>' : ''}</section>
     <section class="settings-card"><h2>App updates</h2>
       <p id="update-status">Check for a newer ytmp3 app version.</p>
       <p id="update-notes" hidden></p>
-      <div class="section-actions"><button id="check-update" class="row-button symbol-button" data-icon="refresh" type="button" aria-label="Check for app updates" title="Check for updates">Check now</button>
+      <div class="section-actions"><button id="check-update" class="row-button labeled-action" data-icon="refresh" type="button" aria-label="Check for app updates" title="Check for updates">Check now</button>
         <button id="install-update" class="primary-button" type="button" hidden></button></div>
     </section>
     ${native ? `<section class="settings-card"><h2>Playback reports</h2>

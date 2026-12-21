@@ -1467,7 +1467,7 @@ function renderMore() {
     <section class="settings-card"><h2>Interface</h2>
       <label class="setting-row">Appearance <select id="theme-setting"><option value="system">Follow device</option>
         <option value="dark">Dark</option><option value="light">Light</option></select></label>
-      <label class="setting-row">Default playback speed <select id="speed-setting">
+      <label class="setting-row">Playback speed <select id="speed-setting">
         <option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option>
         <option value="1.5">1.5×</option><option value="2">2×</option></select></label>
     </section><section class="settings-card"><h2>Media library</h2>
@@ -2317,6 +2317,7 @@ $("#speed").addEventListener("click", () => {
   if (native) native.command("speed", state.settings.speed);
   else audio.playbackRate = state.settings.speed;
   $("#speed").textContent = `${state.settings.speed}×`;
+  if ($("#speed-setting")) $("#speed-setting").value = String(state.settings.speed);
 });
 $("#volume").addEventListener("input", (event) => {
   if (native) native.command("volume", Number(event.target.value) / 100);

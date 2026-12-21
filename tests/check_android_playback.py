@@ -120,23 +120,54 @@ try:
     note("normal-mix-loop")
     evaluate("Ytmp3Android.command('seek',15000);Ytmp3Android.command('pause',0)")
     wait_for("!state.nativePlayback.playing && state.nativePlayback.position >= 15000")
+    # Drive the same controls as the listener and wait for Media3 to acknowledge
+    # each change. A local button update alone cannot establish native state.
+    def click_control(selector):
+        wait_for(f"document.querySelector('{selector}').getBoundingClientRect().width > 0")
+        evaluate(f"document.querySelector('{selector}').click()")
+
+    click_control("#expand-player")
+    wait_for("state.playerOpen && !document.body.classList.contains('player-peek')")
+    click_control("#queue-loop")
+    wait_for("state.nativePlayback.repeat === 1")
+    click_control("#queue-mix")
+    wait_for("state.nativePlayback.shuffle === false")
+    click_control("#show-song")
+    assert evaluate("document.querySelector('#repeat .mode-label').textContent") == "Loop one"
+    click_control("#shuffle")
+    wait_for("state.nativePlayback.shuffle === true")
+    assert evaluate("state.nativePlayback.index === 0 && !state.nativePlayback.playing")
+    note("paused-loop-one")
     adb("shell", "input", "keyevent", "KEYCODE_HOME")
     time.sleep(.5)
     adb("shell", "am", "start", "-n", package + "/.MainActivity")
     wait_for("document.visibilityState === 'visible' && state.nativePlayback.position >= 15000")
+    assert evaluate("state.nativePlayback.repeat === 1 && state.nativePlayback.shuffle")
+    assert evaluate("document.querySelector('#repeat .mode-label').textContent") == "Loop one"
+    click_control("#repeat")
+    wait_for("state.nativePlayback.repeat === 0")
+    click_control("#back-to-queue")
+    assert evaluate("document.querySelector('#queue-loop .mode-label').textContent") == "Repeat off"
+    click_control("#queue-loop")
+    wait_for("state.nativePlayback.repeat === 2")
+    assert evaluate("document.querySelector('#queue-loop .mode-label').textContent") == "Loop queue"
+    click_control("#close-player")
+    wait_for("!state.playerOpen")
+    assert evaluate("state.nativePlayback.index === 0 && !state.nativePlayback.playing")
+    note("restored-loop-queue")
     evaluate("document.querySelector('#play').click()")
     wait_for("state.nativePlayback.playing && state.nativePlayback.position > 15500")
     note("pause-reopen-resume")
 
     # A selected healthy item can also be idle without a decoder error.
     # Play should load that same selection, even after a user pause.
-    evaluate("document.querySelector('#play').click()")
+    click_control("#play")
     wait_for("!state.nativePlayback.playing")
     evaluate("Ytmp3Android.command('stop',0)")
     wait_for("state.nativePlayback.needsPrepare && document.querySelector('#play').title === 'Retry playback'")
     assert evaluate("document.querySelector('#player-subtitle').textContent") == "Press Play to retry"
     note("idle-retry-prompt")
-    evaluate("document.querySelector('#play').click()")
+    click_control("#play")
     wait_for("state.nativePlayback.playing && !state.nativePlayback.needsPrepare && state.nativePlayback.position > 15500")
     assert evaluate("state.nativePlayback.index === 0 && document.querySelector('#play').title === 'Pause'")
     note("idle-same-item-recovered")
@@ -188,5 +219,5 @@ finally:
     if forward is not None:
         adb("forward", "--remove", "tcp:" + forward)
 
-(args.output / "PASS.txt").write_text("PASS: Media3 errors, idle retry, next/previous recovery, pause intent, reopen and queue preservation\n")
+(args.output / "PASS.txt").write_text("PASS: Media3 errors, idle retry, next/previous recovery, pause intent, reopen, shuffle, repeat labels and queue preservation\n")
 print((args.output / "PASS.txt").read_text().strip(), flush=True)

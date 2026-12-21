@@ -72,6 +72,29 @@ Record attempted routes, failures, output hash, and remaining coverage in the
 dated project worklog. Local debug iterations keep the existing public version;
 release/version/feed changes follow RELEASING.md only when a release is approved.
 
+### Android playback recovery
+
+With the APK installed on an isolated, disposable emulator and its trusted app
+WebView available for debugging, run the real Media3 recovery check. It requires
+`adb`, `ffmpeg` and Python `websocket-client` and rejects physical-phone serials:
+
+```powershell
+python tests/check_android_playback.py --serial emulator-5580 --output C:/outside-repo/playback-recovery
+```
+
+The check generates two silent MP3s and an invalid MP3, drives the actual app
+controls, and verifies that a real native error showing 0:00 / 0:00 can be escaped
+with Next or Previous. It also stops a healthy paused item and checks that Play
+prepares and resumes that same selection. A retry prompt requires a selected
+idle or failed item. Zero timestamps alone cannot trigger it. The check covers
+repeat labels, shuffle, queue preservation, pause/reopen/resume, and that
+skipping after an explicit pause keeps playback paused. Shuffle
+may choose either healthy neighbor. Only generated media and the owned debug
+forward are removed; this check changes the disposable emulator's queue.
+JSON results and native error traces remain in the output directory, with a
+`PASS.txt` receipt only after all assertions pass. This controlled failure does
+not identify the cause of an intermittent error on the user's phone.
+
 ## Intermittent Android pauses
 
 Playback reports are now automatic. A pause, suppression or player error pins a

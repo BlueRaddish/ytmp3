@@ -53,7 +53,7 @@
     </button>
     <div class="player-center">
       <div class="transport">
-        <button id="shuffle" class="icon-button" type="button" data-icon="mix" aria-label="Shuffle off" title="Shuffle" aria-pressed="false">⇄</button>
+        <button id="shuffle" class="icon-button mode-button" type="button" aria-pressed="false"><span data-icon="mix"></span><span class="mode-label">Shuffle off</span></button>
         <button id="previous" class="icon-button" type="button" aria-label="Previous track" title="Previous track" data-icon="previous"></button>
         <button id="play" class="play-button" type="button" aria-label="Play" title="Play" data-icon="play"></button>
         <button id="next" class="icon-button" type="button" aria-label="Next track" title="Next track" data-icon="next"></button>
@@ -72,7 +72,7 @@
     <section class="player-queue" id="player-queue" aria-label="Play queue">
       <div class="queue-heading"><span id="queue-count">0 tracks</span>
         <div class="queue-controls">
-          <button id="queue-mix" class="row-button symbol-button" type="button" data-icon="mix" aria-label="Mix queue" title="Mix queue" aria-pressed="false">Mix</button>
+          <button id="queue-mix" class="row-button mode-button" type="button" aria-pressed="false"><span data-icon="mix"></span><span class="mode-label">Shuffle off</span></button>
           <button id="queue-loop" class="row-button mode-button" type="button"><span class="repeat-icon" data-icon="loop"></span><span class="mode-label">Repeat off</span></button>
           <details class="queue-options" id="queue-options"><summary aria-label="Queue options" title="Queue options">⋮</summary>
             <div><button id="queue-play-toggle" type="button">Play</button>

@@ -2242,9 +2242,13 @@ function updatePlaybackModes() {
     button.title = `${mode.label} · ${mode.action}`;
     button.setAttribute("aria-label", button.title);
   }
-  $("#shuffle").setAttribute("aria-pressed", String(state.shuffle));
-  $("#shuffle").setAttribute("aria-label", state.shuffle ? "Shuffle on" : "Shuffle off");
-  $("#queue-mix").setAttribute("aria-pressed", String(state.shuffle));
+  for (const button of [$("#shuffle"), $("#queue-mix")]) {
+    if (button.dataset.enabled === String(state.shuffle)) continue;
+    button.dataset.enabled = String(state.shuffle);
+    button.setAttribute("aria-pressed", String(state.shuffle));
+    button.querySelector(".mode-label").textContent = state.shuffle ? "Shuffle on" : "Shuffle off";
+    button.title = state.shuffle ? "Turn shuffle off" : "Turn shuffle on";
+  }
 }
 function setShuffle(enabled) {
   state.shuffle = enabled;

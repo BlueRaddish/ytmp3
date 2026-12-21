@@ -224,6 +224,7 @@ public final class MainActivity extends Activity {
             playbackSnapshot = new JSONObject()
                 .put("id", item == null ? JSONObject.NULL : item.mediaId)
                 .put("playing", player.isPlaying())
+                .put("needsPrepare", needsPrepare(player))
                 .put("position", Math.max(0, player.getCurrentPosition()))
                 .put("duration", Math.max(0, player.getDuration()))
                 .put("speed", player.getPlaybackParameters().speed)

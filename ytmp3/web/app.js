@@ -1726,8 +1726,11 @@ function seekBy(seconds) {
 }
 function togglePlay() {
   if (native) {
-    if (!state.nativePlayback.id && (state.queue.length || state.tracks.length))
-      return playTrack(state.queue[0] || state.tracks[0].id, 0);
+    if (!state.nativePlayback.id || !state.queue.length) {
+      if (state.queue.length || state.tracks.length)
+        playTrack(state.queue[0] || state.tracks[0].id, 0);
+      return;
+    }
     native.command(state.nativePlayback.playing ? "pause" : "play", 0);
     return;
   }
@@ -1763,7 +1766,9 @@ function updatePlayer() {
     if (element.textContent !== value) element.textContent = value;
   };
   setText("#player-title", track ? titleOf(track) : "Nothing playing");
-  setText("#player-subtitle", track ? [track.artist, track.album].filter(Boolean).join(" · ") || track.folder || "Personal library"
+  const retry = track && state.nativePlayback.needsPrepare && state.nativePlayback.id === track.id;
+  setText("#player-subtitle", retry ? "Press Play to retry" : track
+    ? [track.artist, track.album].filter(Boolean).join(" · ") || track.folder || "Personal library"
     : "Choose a file from your library");
   const playerArt = $(".player-art");
   const artKey = `${track?.id || ""}:${state.artVersion}`;
@@ -1776,9 +1781,11 @@ function updatePlayer() {
   const position = Math.min(duration || Infinity,
     native ? (state.nativePlayback.position || 0) / 1000 : audio.currentTime);
   setText("#play", playing ? "Ⅱ" : "▶");
-  const playLabel = playing ? "Pause" : "Play";
-  if ($("#play").getAttribute("aria-label") !== playLabel)
+  const playLabel = playing ? "Pause" : retry ? "Retry playback" : "Play";
+  if ($("#play").getAttribute("aria-label") !== playLabel) {
     $("#play").setAttribute("aria-label", playLabel);
+    $("#play").title = playLabel;
+  }
   setText("#queue-play-toggle", playLabel);
   setText("#elapsed", formatTime(position));
   setText("#duration", formatTime(duration));

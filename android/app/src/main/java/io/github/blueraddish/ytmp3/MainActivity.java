@@ -31,6 +31,7 @@ import org.json.JSONArray;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.MediaMetadata;
 import androidx.media3.common.PlaybackParameters;
+import androidx.media3.common.Player;
 import androidx.media3.session.MediaController;
 import androidx.media3.session.SessionToken;
 import com.google.common.util.concurrent.ListenableFuture;
@@ -240,6 +241,11 @@ public final class MainActivity extends Activity {
         });
     }
 
+    private static boolean needsPrepare(Player player) {
+        return player.getCurrentMediaItem() != null &&
+            (player.getPlaybackState() == Player.STATE_IDLE || player.getPlayerError() != null);
+    }
+
     private List<MediaItem> mediaItems(String json) throws Exception {
         JSONArray entries = new JSONArray(json);
         List<MediaItem> items = new ArrayList<>();
@@ -416,7 +422,10 @@ public final class MainActivity extends Activity {
         @JavascriptInterface public void command(String name, double value) {
             withPlayer(() -> {
                 switch (name) {
-                    case "play": controller.play(); break;
+                    case "play":
+                        if (needsPrepare(controller)) controller.prepare();
+                        controller.play();
+                        break;
                     case "pause": controller.pause(); break;
                     case "next": controller.seekToNextMediaItem(); break;
                     case "previous":

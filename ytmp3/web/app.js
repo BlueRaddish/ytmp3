@@ -652,10 +652,10 @@ async function loadLinkPreview(url, serial) {
 function renderAudio() {
   main.innerHTML = `<div class="content">
     <div class="library-controls">
-      <input id="filter" class="search-input" type="search" placeholder="Search title, artist, album, folder" aria-label="Search library">
+      <input id="filter" class="search-input" type="search" placeholder="Search your library" aria-label="Search library" title="Search title, artist, album or folder">
       <select id="folder-filter" aria-label="Choose folder"></select>
       <select id="sort-tracks" aria-label="Sort tracks">
-        <option value="recent">Recently added</option><option value="title">Title A–Z</option>
+        <option value="recent">Newest first</option><option value="title">Title A–Z</option>
         <option value="artist">Artist A–Z</option><option value="album">Album A–Z</option>
         <option value="duration">Shortest first</option><option value="oldest">Oldest first</option>
       </select>
@@ -670,7 +670,8 @@ function renderAudio() {
       </div>
       <button class="row-button symbol-button" id="select-mode" data-icon="select" type="button" aria-label="Select tracks" title="Select tracks" aria-pressed="false">Select</button>
     </div>
-    <p class="result-count" id="library-count"></p>
+    <div class="result-tools"><span class="result-count" id="library-count"></span>
+      <button type="button" class="reset-filters" id="reset-audio" hidden>Clear filters</button></div>
     <div id="selection-bar" class="selection-bar" hidden>
       <button class="row-button symbol-button" id="clear-selection" data-icon="close" type="button" aria-label="Cancel selection" title="Cancel selection">Close</button>
       <strong id="selected-count"></strong>
@@ -685,6 +686,15 @@ function renderAudio() {
     </div>
     <div id="track-list" class="track-list"></div>
   </div>`;
+  $("#reset-audio").addEventListener("click", () => {
+    state.filter = $("#filter").value = "";
+    state.folder = $("#folder-filter").value = "";
+    state.favoritesOnly = false;
+    $("#favorites-filter").setAttribute("aria-pressed", "false");
+    state.visibleLimit = 100;
+    renderTracks();
+    $("#filter").focus();
+  });
   $("#filter").value = state.filter;
   $("#filter").addEventListener("input", (event) => {
     state.filter = event.target.value;
@@ -770,7 +780,10 @@ function renderTracks() {
     const button = $("#" + id);
     if (button) button.disabled = !state.selectedTracks.size;
   }
-  $("#library-count").textContent = `${filtered.length} of ${state.tracks.length} tracks`;
+  const filtering = !!(state.filter || state.folder || state.favoritesOnly);
+  $("#reset-audio").hidden = !filtering;
+  $("#library-count").textContent = (state.favoritesOnly ? "Favorites · " : "") +
+    (filtering ? `${filtered.length} of ${state.tracks.length} tracks` : trackCount(filtered.length));
   $("#play-selection").disabled = !filtered.length;
   $("#mix-selection").disabled = !filtered.length;
   list.replaceChildren();

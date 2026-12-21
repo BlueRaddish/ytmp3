@@ -169,7 +169,9 @@ with tempfile.TemporaryDirectory() as temp:
             page.get_by_role("button", name="List view").click()
             page.locator("#filter").fill("Tagged artist")
             assert page.locator("#track-list .track-row").count() == 2
-            page.locator("#filter").fill("")
+            page.locator("#reset-audio").click()
+            assert page.locator("#filter").input_value() == ""
+            assert page.locator("#reset-audio").is_hidden()
             page.locator("#folder-filter").select_option("1:")
             assert page.locator("#track-list .track-row").count() == 1
             page.locator("#mix-selection").click()

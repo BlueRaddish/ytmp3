@@ -18,10 +18,10 @@
     <aside class="sidebar">
       <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span>ytmp3<small>Personal audio</small></span></div>
       <nav class="navigation" aria-label="Main navigation">
-        <button type="button" data-view="browse" class="nav-item"><span aria-hidden="true">⌕</span><span>Browse</span></button>
-        <button type="button" data-view="audio" class="nav-item active"><span aria-hidden="true">♫</span><span>Audio</span></button>
+        <button type="button" data-view="browse" class="nav-item"><span aria-hidden="true" data-icon="search"></span><span>Browse</span></button>
+        <button type="button" data-view="audio" class="nav-item active"><span aria-hidden="true" data-icon="music"></span><span>Audio</span></button>
         <button type="button" data-view="playlists" class="nav-item"><span aria-hidden="true"><svg class="nav-list-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3" cy="6" r="1" fill="currentColor" stroke="none"/><circle cx="3" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="3" cy="18" r="1" fill="currentColor" stroke="none"/></svg></span><span>Playlists</span></button>
-        <button type="button" data-view="more" class="nav-item"><span aria-hidden="true">⋯</span><span>More</span></button>
+        <button type="button" data-view="more" class="nav-item"><span aria-hidden="true" data-icon="more"></span><span>More</span></button>
       </nav>
       <p class="sidebar-credit">Downloads powered by <a href="https://github.com/yt-dlp/yt-dlp" target="_blank" rel="noopener noreferrer">yt-dlp</a></p>
     </aside>
@@ -31,7 +31,7 @@
         <div class="top-title"><span class="mobile-mark" aria-hidden="true"></span><span id="page-title">Audio</span></div>
         <div class="top-actions">
           <span id="connection" class="connection" role="status">Connecting…</span>
-          <button id="theme-button" class="icon-button" type="button" aria-label="Switch theme">◐</button>
+          <button id="theme-button" class="icon-button" type="button" title="Switch theme" aria-label="Switch theme" data-icon="theme"></button>
         </div>
       </header>
       <div id="offline-banner" class="offline-banner" role="status" hidden></div>

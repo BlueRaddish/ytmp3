@@ -58,7 +58,7 @@ a { color: var(--accent); }
 .brand-mark, .mobile-mark { display: inline-block; flex: none; width: 36px; height: 36px; border-radius: 10px; background: url("/icon-192.png") center / cover no-repeat; }
 .navigation { display: grid; gap: 4px; }
 .nav-item { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 44px; padding: 0 14px; color: var(--muted); background: transparent; border: 0; border-radius: var(--radius-sm); text-align: left; font-size: 14px; font-weight: 500; }
-.nav-item > span:first-child { width: 20px; font-size: 20px; text-align: center; }
+.nav-item > span:first-child { display: grid; place-items: center; width: 20px; font-size: 20px; text-align: center; }
 .nav-list-icon { display: block; width: 20px; height: 20px; }
 .nav-item.active { color: var(--accent); background: var(--surface-2); }
 .nav-count { margin-left: auto; min-width: 21px; padding: 2px 5px; border-radius: 6px; color: var(--muted); background: var(--surface-2); font-size: 11px; text-align: center; }

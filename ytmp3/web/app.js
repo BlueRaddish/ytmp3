@@ -3,6 +3,10 @@ const main = $("#main");
 const audio = $("#audio");
 const native = window.Ytmp3Android || null;
 const iconPaths = {
+  search: '<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',
+  music: '<path d="M9 18V6l12-3v12M9 10l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/>',
+  more: '<path d="M5 12h.1m6.9 0h.1m6.9 0h.1" stroke-width="4"/>',
+  theme: '<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/>',
   previous: '<path d="M5 5v14M19 5 8 12l11 7z" fill="currentColor"/>',
   next: '<path d="M19 5v14M5 5l11 7-11 7z" fill="currentColor"/>',
   pause: '<path d="M9 5v14M15 5v14" stroke-width="4"/>',

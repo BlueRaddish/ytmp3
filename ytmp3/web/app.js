@@ -36,7 +36,8 @@ function icon(name) {
 function iconize(root) {
   root.querySelectorAll("[data-icon]").forEach((button) => {
     if (!iconPaths[button.dataset.icon] || button.dataset.iconReady) return;
-    button.innerHTML = icon(button.dataset.icon);
+    if (button.classList.contains("labeled-action")) button.insertAdjacentHTML("afterbegin", icon(button.dataset.icon));
+    else button.innerHTML = icon(button.dataset.icon);
     button.dataset.iconReady = "true";
   });
 }
@@ -1226,8 +1227,8 @@ $("#playlist-picker").addEventListener("submit", (event) => {
 
 function renderPlaylists() {
   main.innerHTML = `<div class="content"><div class="section-head compact-head">
-    <div class="section-actions"><button class="row-button symbol-button" id="new-playlist" data-icon="add" type="button" aria-label="New playlist" title="New playlist">New</button>
-      <button class="row-button symbol-button" id="import-playlist" data-icon="download" type="button" aria-label="Import M3U playlist" title="Import M3U">Import M3U</button></div></div>
+    <div class="section-actions"><button class="row-button labeled-action" id="new-playlist" data-icon="add" type="button" aria-label="New playlist" title="New playlist">New playlist</button>
+      <button class="row-button labeled-action" id="import-playlist" data-icon="download" type="button" aria-label="Import M3U playlist" title="Import M3U">Import M3U</button></div></div>
       <input id="playlist-file" type="file" accept=".m3u,.m3u8" hidden>
     <div id="playlist-list" class="playlist-list"></div><div id="playlist-detail"></div></div>`;
   iconize(main);

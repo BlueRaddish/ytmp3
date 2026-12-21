@@ -135,6 +135,7 @@ addEventListener("keydown", (event) => {
       && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {
     state.keyboardConfirmed = true;
     capabilities();
+    if (event.key === " " && event.target.closest?.("button,summary,a,[contenteditable]")) return;
     if (keys[event.key]) { event.preventDefault(); keys[event.key](); }
   }
 });

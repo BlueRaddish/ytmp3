@@ -1409,13 +1409,6 @@ $("#save-queue-form").addEventListener("submit", (event) => {
     toast("Queue saved as playlist");
   }
 });
-$("#queue-mix").addEventListener("click", () => {
-  if (!state.queue.length) return;
-  setShuffle(true);
-  if (state.current < 0 || state.queue.length === 1)
-    playTrack(state.queue[Math.floor(Math.random() * state.queue.length)]);
-  else move(1);
-});
 $("#queue-loop").addEventListener("click", () => setRepeat(state.repeat === "all" ? "off" : "all"));
 
 let playbackReportBusy = false;
@@ -2254,7 +2247,8 @@ function setRepeat(mode) {
   updatePlaybackModes();
   toast(`Repeat ${state.repeat}`);
 }
-$("#shuffle").addEventListener("click", () => setShuffle(!state.shuffle));
+for (const button of [$("#shuffle"), $("#queue-mix")])
+  button.addEventListener("click", () => setShuffle(!state.shuffle));
 $("#repeat").addEventListener("click", () =>
   setRepeat({ off: "all", all: "one", one: "off" }[state.repeat]));
 $("#speed").addEventListener("click", () => {

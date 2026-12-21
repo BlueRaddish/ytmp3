@@ -67,6 +67,25 @@ References: [Google webpage preferences](https://support.google.com/websearch/an
 [Android WebView bridge guidance](https://developer.android.com/privacy-and-security/risks/insecure-webview-native-bridges),
 [browser framing restrictions](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options).
 
+### Playback and navigation clarity
+
+The listener needs to tell at a glance what will happen when the song ends,
+especially on a narrow phone running shuffle. Previously the song view reused
+the same arrows for both loops and the queue could show single-song repeat as
+off. Keep the existing compact player and one cycling button per view. Compared
+with three separate buttons this takes less horizontal space and costs one
+extra tap for some transitions. Show the current mode as text in both views,
+put a contrasting 1 badge and solid fill on Loop one, and name the next action
+for screen readers and hover. The collapsed phone player lists active modes.
+Queue shuffle changes future playback while preserving the current track.
+Mix on a library selection still creates a new shuffled queue.
+
+Expose Now playing and Queue alongside the existing gestures. Keep the queue
+scrollable below the current track, with Play and Next in reach. Label the
+less frequent playlist and settings actions, show when search will save a link,
+and offer a single reset for active library filters. Preserve light and dark
+themes and test narrow layouts with long names and active modes.
+
 ### Player interaction
 Use symbols for repeated page actions, with a 44 px touch target, a screen-reader
 name, and a desktop tooltip. Keep explicit text in confirmation dialogs and menus.

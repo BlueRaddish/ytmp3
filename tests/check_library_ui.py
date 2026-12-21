@@ -337,10 +337,33 @@ with tempfile.TemporaryDirectory() as temp:
             page.evaluate("""({queue, current}) => {
               state.queue = queue; state.current = current; persistLists(); renderQueue();
             }""", {"queue": before, "current": current_before_menu})
+            # Each panel exposes exactly one pair of controls for the same modes.
+            page.evaluate("audio.pause()")
+            before_modes = page.evaluate("[state.current, state.queue, audio.paused]")
+            assert page.locator("#player .mode-button:visible").count() == 2
+            assert page.locator("#player .transport button:visible").evaluate_all(
+                "buttons => buttons.map(b => b.id)") == ["play", "next"]
+            assert page.locator("#queue-loop").inner_text().strip() == "Repeat off"
             page.locator("#queue-loop").click()
-            assert page.locator("#queue-loop").get_attribute("aria-pressed") == "true"
+            assert page.locator("#queue-loop").inner_text().strip() == "Loop queue"
             page.locator("#queue-mix").click()
             assert page.locator("#queue-mix").get_attribute("aria-pressed") == "true"
+            page.locator("#show-song").click()
+            assert page.locator("#shuffle").get_attribute("aria-pressed") == "true"
+            assert page.locator("#repeat").inner_text().strip() == "Loop queue"
+            page.locator("#repeat").press("Space")
+            assert page.locator("#repeat").inner_text().strip() == "Loop one"
+            assert page.locator("#repeat").get_attribute("data-mode") == "one"
+            assert "Turn repeat off" in page.locator("#repeat").get_attribute("aria-label")
+            page.locator("#shuffle").click()
+            page.locator("#back-to-queue").click()
+            assert page.locator("#queue-loop").get_attribute("aria-pressed") == "true"
+            assert page.locator("#queue-loop").inner_text().strip() == "Loop one"
+            assert page.locator("#queue-mix").get_attribute("aria-pressed") == "false"
+            page.locator("#queue-loop").click()
+            assert page.locator("#queue-loop").get_attribute("aria-pressed") == "false"
+            assert page.locator("#repeat").get_attribute("data-mode") == "off"
+            assert page.evaluate("[state.current, state.queue, audio.paused]") == before_modes
             page.evaluate("audio.pause(); state.current = 0; updatePlayer()")
             page.locator("#queue-options summary").click()
             assert page.locator("#queue-play-toggle").inner_text() == "Play"

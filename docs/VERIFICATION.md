@@ -18,6 +18,14 @@ python tests/check_library_ui.py
 python tests/check_source_search.py
 ```
 
+`check_library_ui.py` checks the visible playback controls, the repeat cycle
+across Queue and Now playing, Space on a focused control, shuffle without a
+skip, Android mode updates in the mini player and clearing filters. Also inspect
+both themes at 320 and 390 CSS pixels with a long title. Confirm the one-song
+badge is legible, the queue controls appear once, and the collapsed player
+shows the active modes. On Android, change modes while paused and reopen the
+app to compare the labels against the Media3 state.
+
 `check_source_search.py` starts the real authenticated server, uses controlled
 search/download fixtures, and drives search → result → preview → Save. It also
 checks empty/error/stale responses, query preservation, custom-source CRUD and

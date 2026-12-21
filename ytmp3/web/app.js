@@ -2249,6 +2249,10 @@ function updatePlaybackModes() {
     button.querySelector(".mode-label").textContent = state.shuffle ? "Shuffle on" : "Shuffle off";
     button.title = state.shuffle ? "Turn shuffle off" : "Turn shuffle on";
   }
+  const mini = $(".mini-modes");
+  const summary = [state.shuffle && "Shuffle", state.repeat !== "off" && mode.label].filter(Boolean).join(" · ");
+  if (mini.textContent !== summary) mini.textContent = summary;
+  mini.hidden = !summary || !state.queue.length;
 }
 function setShuffle(enabled) {
   state.shuffle = enabled;

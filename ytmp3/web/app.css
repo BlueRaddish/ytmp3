@@ -310,6 +310,7 @@ input[type="range"] { width: 100%; height: 20px; margin: 0; accent-color: var(--
 .player-views { display: inline-flex; padding: 3px; border-radius: 12px; background: var(--bg); }
 .player-views button { min-height: 44px; padding: 0 16px; background: transparent; border: 0; color: var(--muted); font-size: 14px; font-weight: 600; border-radius: 9px; }
 .player-views button[aria-pressed="true"] { color: var(--accent); background: var(--surface-3); }
+.player .player-copy .mini-modes { display: none; }
 .player .mode-button { white-space: nowrap; font-weight: 600; }
 .transport .mode-button { width: 76px; height: 52px; padding: 4px 2px; font-size: 12px; line-height: 1.15; }
 .transport .icon-button:not(.mode-button) { min-width: 44px; height: 44px; color: var(--ink); }
@@ -400,6 +401,7 @@ input[type="range"] { width: 100%; height: 20px; margin: 0; accent-color: var(--
   .player-open .player-copy strong { font-size: 16px; }
   .player-open .player-copy span { margin-top: 3px; font-size: 12px; }
   .player-open .transport { justify-content: space-between; gap: 8px; }
+  body:not(.player-open) .player-copy .mini-modes { display: block; color: var(--accent); font-weight: 600; }
   .player-open .player[data-panel="song"] .transport { gap: 0; }
   .player-open .player[data-panel="song"] .transport .mode-button { width: min(19vw, 76px); font-size: clamp(11px, 3.1vw, 12px); }
   .player-open .transport #shuffle, .player-open .transport #repeat,

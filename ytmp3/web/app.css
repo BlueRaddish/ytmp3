@@ -490,7 +490,12 @@ input[type="range"] { width: 100%; height: 20px; margin: 0; accent-color: var(--
 @media (max-width: 374px) {
   .url-form .primary-button .action-icon { display: none; }
   .url-form .url-input { padding-inline: 9px; }
+  .queue-controls .mode-button { padding-inline: 6px; gap: 4px; font-size: 11px; }
+  .queue-controls .action-icon { width: 20px; height: 20px; }
   .player-open .player-center, .player-open .player-header, .player-open .player-track { padding-inline: 12px; }
+  .player-open .player[data-panel="queue"] .player-art { width: 40px; height: 40px; }
+  .player-open .player[data-panel="queue"] .player-track { gap: 8px; padding-right: 8px; }
+  .player-open .player[data-panel="queue"] .player-track::after { display: none; }
   .player-open .player[data-panel="song"] .play-button { width: 48px; height: 48px; }
 }
 @media (max-height: 560px) {
